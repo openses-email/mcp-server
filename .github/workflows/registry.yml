@@ -1,8 +1,10 @@
 name: Publish the official MCP Registry listing
 on:
-  push:
+  # After each release run, so a new npm version is listed without anyone starting this by hand.
+  workflow_run:
+    workflows: ['Test, publish to npm and release the desktop extension']
+    types: [completed]
     branches: [main]
-    paths: [server.json, .github/workflows/registry.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: read
