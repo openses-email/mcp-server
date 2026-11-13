@@ -1,0 +1,182 @@
+{
+  "manifest_version": "0.3",
+  "name": "openses",
+  "display_name": "OpenSES",
+  "version": "1.0.0",
+  "description": "Your shared inbox, sending, delivery status, contacts and sequences on your own Amazon SES.",
+  "long_description": "OpenSES is an open-source email platform that sends and receives through your own Amazon SES account. This extension connects Claude to it: read and answer shared-inbox conversations, send transactional email, find out whether an email arrived and why not, and manage contacts, topics, sequences, templates and the suppression list. You choose full, send or read access, and optionally a single domain, when you sign in. Tools that send email reach real people, and Claude asks before sending.",
+  "author": {
+    "name": "OpenSES",
+    "url": "https://openses.email"
+  },
+  "homepage": "https://openses.email",
+  "documentation": "https://openses.email/docs",
+  "support": "https://github.com/openses-email/mcp-server/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openses-email/mcp-server"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "OPENSES_API_KEY": "${user_config.api_key}",
+        "OPENSES_API_URL": "${user_config.api_url}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "API key (optional)",
+      "description": "Leave empty to sign in through the browser. Or paste an API key from the OpenSES dashboard (API & MCP).",
+      "sensitive": true,
+      "required": false
+    },
+    "api_url": {
+      "type": "string",
+      "title": "Self-hosted API URL (optional)",
+      "description": "Only if you run OpenSES yourself, e.g. https://api.example.com. Leave empty for OpenSES Cloud.",
+      "required": false
+    }
+  },
+  "tools": [
+    {
+      "name": "inboxes_list",
+      "description": "The account's inboxes with unread counts."
+    },
+    {
+      "name": "inbox_threads",
+      "description": "List conversations, filtered by inbox, unread, archived or text."
+    },
+    {
+      "name": "inbox_read",
+      "description": "Read a conversation, with delivery status for sent messages."
+    },
+    {
+      "name": "inbox_reply",
+      "description": "Reply to a conversation as its inbox address."
+    },
+    {
+      "name": "inbox_compose",
+      "description": "Start a new conversation from an inbox."
+    },
+    {
+      "name": "inbox_update",
+      "description": "Mark read or unread, archive, or label a conversation."
+    },
+    {
+      "name": "inbox_attachment",
+      "description": "A short-lived download link for an attachment."
+    },
+    {
+      "name": "emails_send",
+      "description": "Send an email from a verified domain, now or scheduled."
+    },
+    {
+      "name": "emails_search",
+      "description": "Search sent email by recipient, subject, status, tag or age."
+    },
+    {
+      "name": "emails_get",
+      "description": "One email with its full delivery timeline."
+    },
+    {
+      "name": "emails_cancel",
+      "description": "Cancel a scheduled email."
+    },
+    {
+      "name": "account_health",
+      "description": "SES sending health, quota and bounce and complaint rates."
+    },
+    {
+      "name": "domains_status",
+      "description": "Domains with verification state and DNS records."
+    },
+    {
+      "name": "suppressions_list",
+      "description": "Addresses that are never sent to."
+    },
+    {
+      "name": "suppressions_add",
+      "description": "Block an address in every region."
+    },
+    {
+      "name": "suppressions_remove",
+      "description": "Allow a suppressed address again."
+    },
+    {
+      "name": "contacts_search",
+      "description": "Find contacts by email, name, company, topic or consent."
+    },
+    {
+      "name": "contacts_upsert",
+      "description": "Create or update a contact."
+    },
+    {
+      "name": "contacts_unsubscribe",
+      "description": "Unsubscribe a contact from everything."
+    },
+    {
+      "name": "contacts_delete",
+      "description": "Delete a contact."
+    },
+    {
+      "name": "topics_list",
+      "description": "Topics contacts subscribe to, with subscriber counts."
+    },
+    {
+      "name": "sequences_list",
+      "description": "Sequences with their steps and enrollment counts."
+    },
+    {
+      "name": "sequences_enroll",
+      "description": "Enroll a contact in a sequence."
+    },
+    {
+      "name": "sequences_stop",
+      "description": "Take a contact out of a sequence."
+    },
+    {
+      "name": "templates_list",
+      "description": "Saved templates and their placeholders."
+    },
+    {
+      "name": "templates_get",
+      "description": "One template with its bodies."
+    },
+    {
+      "name": "templates_upsert",
+      "description": "Create or update a template."
+    },
+    {
+      "name": "broadcasts_list",
+      "description": "Broadcasts with status and results."
+    }
+  ],
+  "keywords": [
+    "email",
+    "inbox",
+    "amazon-ses",
+    "transactional",
+    "deliverability",
+    "contacts"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22"
+    }
+  },
+  "license": "MIT"
+}

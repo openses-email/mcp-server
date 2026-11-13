@@ -1,0 +1,48 @@
+name: Test, publish to npm and release the desktop extension
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Check version
+        id: version
+        run: node scripts/check-version.mjs
+      - name: Publish to npm
+        if: github.event_name != 'pull_request' && steps.version.outputs.published != 'true' && env.NPM_TOKEN != ''
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ env.NPM_TOKEN }}
+      - name: Build the desktop extension
+        if: github.event_name != 'pull_request'
+        run: npm ci --omit=dev && npx --yes @anthropic-ai/mcpb@2.1.2 pack . openses.mcpb
+      - name: Release the desktop extension
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: v${{ steps.version.outputs.version }}
+          body: Install `openses.mcpb` in Claude Desktop, or follow the remote MCP and npm instructions in the README.
+          files: openses.mcpb
+          fail_on_unmatched_files: true

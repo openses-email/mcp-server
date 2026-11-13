@@ -1,0 +1,61 @@
+{
+  "name": "openses-mcp",
+  "version": "1.0.0",
+  "description": "MCP connector for OpenSES: the shared inbox, sending, delivery status, contacts and sequences on your own Amazon SES.",
+  "type": "module",
+  "bin": {
+    "openses-mcp": "server/index.js"
+  },
+  "files": [
+    "server",
+    "icon.png",
+    "manifest.json",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.mjs",
+    "bundle": "mcpb pack . openses.mcpb"
+  },
+  "dependencies": {
+    "mcp-remote": "0.14.2"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": {
+    "name": "OpenSES",
+    "url": "https://openses.email"
+  },
+  "license": "MIT",
+  "homepage": "https://openses.email",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openses-email/mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/openses-email/mcp-server/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "openses",
+    "amazon-ses",
+    "email",
+    "inbox",
+    "transactional-email"
+  ],
+  "mcpName": "io.github.openses-email/mcp-server",
+  "overrides": {
+    "tmp": "^0.2.6"
+  }
+}

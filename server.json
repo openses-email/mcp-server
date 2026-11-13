@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.openses-email/mcp-server",
+  "description": "OpenSES email on your own Amazon SES: shared inbox, sending, delivery status, contacts, sequences.",
+  "repository": {
+    "url": "https://github.com/openses-email/mcp-server",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "openses-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "OPENSES_API_KEY",
+          "description": "Optional API key from the OpenSES dashboard. Without it, sign-in opens in the browser.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "OPENSES_API_URL",
+          "description": "Optional base URL of a self-hosted OpenSES API.",
+          "isRequired": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.openses.email/mcp"
+    }
+  ]
+}

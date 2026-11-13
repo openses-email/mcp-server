@@ -1,0 +1,49 @@
+name: Publish the official MCP Registry listing
+on:
+  push:
+    branches: [main]
+    paths: [server.json, .github/workflows/registry.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mcp-registry-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # The registry checks the npm package's mcpName, so the listing waits for the npm release.
+      - name: Check the npm release
+        id: npm
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          const p = JSON.parse(readFileSync('package.json'));
+          let ready = false;
+          for (let attempt = 0; attempt < 10 && !ready; attempt++) {
+            const res = await fetch(`https://registry.npmjs.org/${p.name}/${p.version}`);
+            if (res.ok) { if ((await res.json()).mcpName !== p.mcpName) throw new Error('MCP ownership mismatch'); ready = true; break; }
+            if (res.status !== 404) throw new Error(`npm returned ${res.status}`);
+            await new Promise((r) => setTimeout(r, 30000));
+          }
+          if (!ready) console.log(`::notice::${p.name}@${p.version} is not on npm yet; the listing will publish after it is.`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `ready=${ready}\n`);
+          NODE
+      - name: Install the official publisher
+        if: steps.npm.outputs.ready == 'true'
+        run: |
+          curl --fail --location --retry 3 -o publisher.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz
+          curl --fail --location --retry 3 -o checksums.txt https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/registry_1.8.1_checksums.txt
+          grep '  mcp-publisher_linux_amd64.tar.gz$' checksums.txt | sed 's/mcp-publisher_linux_amd64.tar.gz/publisher.tar.gz/' | sha256sum --check
+          tar xzf publisher.tar.gz mcp-publisher
+      - name: Publish the listing
+        if: steps.npm.outputs.ready == 'true'
+        run: ./mcp-publisher login github-oidc && ./mcp-publisher validate && ./mcp-publisher publish

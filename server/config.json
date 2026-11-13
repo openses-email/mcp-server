@@ -1,0 +1,5 @@
+{
+  "brand": "OpenSES",
+  "endpoint": "https://api.openses.email/mcp",
+  "version": "1.0.0"
+}
