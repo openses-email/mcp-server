@@ -1,7 +1,7 @@
 {
   "name": "openses-mcp",
-  "version": "1.0.0",
-  "description": "MCP connector for OpenSES: the shared inbox, sending, delivery status, contacts and sequences on your own Amazon SES.",
+  "version": "1.1.0",
+  "description": "MCP connector for OpenSES: the shared inbox, sending, delivery status, contacts and automations on your own Amazon SES.",
   "type": "module",
   "bin": {
     "openses-mcp": "server/index.js"

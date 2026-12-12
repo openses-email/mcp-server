@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "openses",
   "display_name": "OpenSES",
-  "version": "1.0.0",
-  "description": "Your shared inbox, sending, delivery status, contacts and sequences on your own Amazon SES.",
-  "long_description": "OpenSES is an open-source email platform that sends and receives through your own Amazon SES account. This extension connects Claude to it: read and answer shared-inbox conversations, send transactional email, find out whether an email arrived and why not, and manage contacts, topics, sequences, templates and the suppression list. You choose full, send or read access, and optionally a single domain, when you sign in. Tools that send email reach real people, and Claude asks before sending.",
+  "version": "1.1.0",
+  "description": "Your shared inbox, sending, delivery status, contacts and automations on your own Amazon SES.",
+  "long_description": "OpenSES is an open-source email platform that sends and receives through your own Amazon SES account. This extension connects Claude to it: read and answer shared-inbox conversations, send transactional email, find out whether an email arrived and why not, and manage contacts, topics, automations, templates and the suppression list. You choose full, send or read access, and optionally a single domain, when you sign in. Tools that send email reach real people, and Claude asks before sending.",
   "author": {
     "name": "OpenSES",
     "url": "https://openses.email"
@@ -132,16 +132,16 @@
       "description": "Topics contacts subscribe to, with subscriber counts."
     },
     {
-      "name": "sequences_list",
-      "description": "Sequences with their steps and enrollment counts."
+      "name": "automations_list",
+      "description": "Automations with their steps and enrollment counts."
     },
     {
-      "name": "sequences_enroll",
-      "description": "Enroll a contact in a sequence."
+      "name": "automations_enroll",
+      "description": "Enroll a contact in an automation."
     },
     {
-      "name": "sequences_stop",
-      "description": "Take a contact out of a sequence."
+      "name": "automations_stop",
+      "description": "Take a contact out of an automation."
     },
     {
       "name": "templates_list",
@@ -156,8 +156,8 @@
       "description": "Create or update a template."
     },
     {
-      "name": "broadcasts_list",
-      "description": "Broadcasts with status and results."
+      "name": "campaigns_list",
+      "description": "Campaigns with status and results."
     }
   ],
   "keywords": [

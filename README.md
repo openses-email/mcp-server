@@ -1,6 +1,6 @@
 # OpenSES MCP
 
-Connect Claude, ChatGPT, Cursor and other AI assistants to [OpenSES](https://openses.email), the open-source email platform that runs on your own Amazon SES. Read and answer your shared inbox, send email, find out whether a message arrived, and manage contacts, sequences, templates and the suppression list from a conversation.
+Connect Claude, ChatGPT, Cursor and other AI assistants to [OpenSES](https://openses.email), the open-source email platform that runs on your own Amazon SES. Read and answer your shared inbox, send email, find out whether a message arrived, and manage contacts, automations, templates and the suppression list from a conversation.
 
 [Website](https://openses.email) · [Docs](https://openses.email/docs) · [Agent skill](https://github.com/openses-email/agent-skill) · [npm](https://www.npmjs.com/package/openses-mcp)
 
@@ -68,9 +68,9 @@ Keep keys out of shared files. A key's access level and domain limit apply exact
 | | `suppressions_list` · `suppressions_add` · `suppressions_remove` | The account-wide do-not-send list |
 | Contacts | `contacts_search` · `contacts_upsert` · `contacts_unsubscribe` · `contacts_delete` | Contacts and consent |
 | | `topics_list` | Subscription topics with subscriber counts |
-| Marketing | `sequences_list` · `sequences_enroll` · `sequences_stop` | Drip and sales sequences |
+| Marketing | `automations_list` · `automations_enroll` · `automations_stop` | Drip and sales automations |
 | | `templates_list` · `templates_get` · `templates_upsert` | Saved templates |
-| | `broadcasts_list` | Broadcasts and their results |
+| | `campaigns_list` | Campaigns and their results |
 
 Read tools are marked read-only and the tools that send email are marked as reaching outside the account, so clients can group them and ask before sending. A read-only connection sees only the 15 read tools.
 
@@ -80,7 +80,7 @@ Read tools are marked read-only and the tools that send email are marked as reac
 
 > Did my reply to raj@example.com get delivered?
 
-> Add jo@example.com to the newsletter and start the onboarding sequence.
+> Add jo@example.com to the newsletter and start the onboarding automation.
 
 > Is our bounce rate anywhere near the AWS review threshold?
 
