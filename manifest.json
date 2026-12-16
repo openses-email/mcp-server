@@ -60,6 +60,10 @@
       "description": "Read a conversation, with delivery status for sent messages."
     },
     {
+      "name": "inbox_draft",
+      "description": "Keep a reply to a conversation as a draft, without sending it, for a person to review and send."
+    },
+    {
       "name": "inbox_reply",
       "description": "Reply to a conversation as its inbox address."
     },

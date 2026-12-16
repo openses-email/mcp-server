@@ -57,6 +57,7 @@ Keep keys out of shared files. A key's access level and domain limit apply exact
 | Inbox | `inboxes_list` | The account's inboxes with unread counts |
 | | `inbox_threads` | Conversations, filtered by inbox, unread, archived or text, with paging |
 | | `inbox_read` | A conversation with quoted history folded away and delivery status for sent messages |
+| | `inbox_draft` | Keep a reply as a draft for a person to review and send |
 | | `inbox_reply` · `inbox_compose` | Answer a conversation, or start one from an inbox |
 | | `inbox_update` | Mark read or unread, archive, label |
 | | `inbox_attachment` | A 10-minute download link for an attachment |
